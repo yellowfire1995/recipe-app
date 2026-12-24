@@ -53,10 +53,11 @@ Return format:
     input: input,
   });
 
-  const textOutput = interaction.outputs.find((o) => o.type === "text");
-  if (!textOutput) throw new Error("No text output from Gemini");
+  const textOutput = interaction.output_text;
+  if (!textOutput || textOutput === undefined)
+    throw new Error("No text output from Gemini");
 
-  const cleaned = textOutput.text
+  const cleaned = textOutput
     .replace(/^```json\s*/i, "")
     .replace(/^```\s*/i, "")
     .replace(/```\s*$/i, "")
